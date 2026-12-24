@@ -54,6 +54,9 @@ public class SettingsActivity extends AppCompatActivity {
         b.cbBackup.setChecked(settings.backup());
         b.cbBackup.setOnCheckedChangeListener((v, on) -> settings.setBackup(on));
 
+        b.cbFlip.setChecked(settings.autoFlip());
+        b.cbFlip.setOnCheckedChangeListener((v, on) -> settings.setAutoFlip(on));
+
         b.cbNested.setChecked(settings.nestedZip());
         b.cbNested.setOnCheckedChangeListener((v, on) -> settings.setNestedZip(on));
 
