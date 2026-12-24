@@ -97,7 +97,7 @@ public final class Converter {
     }
 
     private static String texToPng(File tex, File outputDir, File tmpDir) throws Exception {
-        byte[] png = texBytesToPng(TexCodec.readFile(tex), 24, tmpDir);
+        byte[] png = texBytesToPng(TexCodec.readFile(tex), TexCodec.readTexCompression(tex), tmpDir);
         File out = new File(outputDir, TexCodec.baseName(tex) + ".png");
         if (out.exists()) TexCodec.backupOnce(out);
         TexCodec.writeFileAtomic(out, png);

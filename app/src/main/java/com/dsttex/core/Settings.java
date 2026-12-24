@@ -28,6 +28,7 @@ public final class Settings {
 
     public Settings(Context ctx) {
         prefs = ctx.getApplicationContext().getSharedPreferences(PREF, Context.MODE_PRIVATE);
+        TexCodec.autoFlip = autoFlip();
     }
 
     public Mode mode() { return Mode.of(prefs.getString("convertMode", "auto")); }
@@ -42,6 +43,13 @@ public final class Settings {
     public boolean backup() { return prefs.getBoolean("autoBackup", true); }
 
     public void setBackup(boolean on) { prefs.edit().putBoolean("autoBackup", on).apply(); }
+
+    public boolean autoFlip() { return prefs.getBoolean("autoFlip", true); }
+
+    public void setAutoFlip(boolean on) {
+        prefs.edit().putBoolean("autoFlip", on).apply();
+        TexCodec.autoFlip = on;
+    }
 
     public boolean nestedZip() { return prefs.getBoolean("nestedZip", true); }
 

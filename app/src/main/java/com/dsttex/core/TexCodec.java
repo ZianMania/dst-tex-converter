@@ -257,7 +257,14 @@ public final class TexCodec {
         return Bitmap.createBitmap(src, 0, 0, src.getWidth(), src.getHeight(), m, true);
     }
 
+    /** false = keep the image orientation unchanged during conversion */
+    static volatile boolean autoFlip = true;
+
     public static void flipPngFile(File src, File dst) throws Exception {
+        if (!autoFlip) {
+            copyFile(src, dst);
+            return;
+        }
         Bitmap bmp = BitmapFactory.decodeFile(src.getAbsolutePath());
         if (bmp == null) throw new Exception("无法解码 PNG");
         Bitmap flipped = flipVertical(bmp);
