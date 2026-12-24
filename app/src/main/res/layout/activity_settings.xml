@@ -119,6 +119,13 @@
                 android:text="@string/pref_backup" />
 
             <CheckBox
+                android:id="@+id/cbFlip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_min"
+                android:text="Flip images vertically when converting" />
+
+            <CheckBox
                 android:id="@+id/cbNested"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
