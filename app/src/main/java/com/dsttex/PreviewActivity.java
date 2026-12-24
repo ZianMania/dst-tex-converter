@@ -53,7 +53,11 @@ public class PreviewActivity extends AppCompatActivity {
                 final int comp = TexCodec.readTexCompression(file);
                 final Bitmap bmp;
                 if (comp == 24) {
-                    bmp = TexCodec.texToBitmap(file, tmp);
+                    Bitmap stored = TexCodec.texToBitmap(file, tmp);
+                    // ASTC is stored flipped too, so show it upright like DXT
+                    bmp = new com.dsttex.core.Settings(this).autoFlip()
+                            ? TexCodec.flipVertical(stored) : stored;
+                    if (bmp != stored) stored.recycle();
                 } else {
                     File png = new File(tmp, "raw.png");
                     TexCodec.texToRawPng(file, png);
@@ -61,8 +65,9 @@ public class PreviewActivity extends AppCompatActivity {
                     png.delete();
                     if (raw == null) throw new Exception("PNG 解码失败");
                     // KTEX 为垂直翻转存储，预览需翻正
-                    bmp = TexCodec.flipVertical(raw);
-                    raw.recycle();
+                    bmp = new com.dsttex.core.Settings(this).autoFlip()
+                            ? TexCodec.flipVertical(raw) : raw;
+                    if (bmp != raw) raw.recycle();
                 }
                 final String info = TexCodec.compLabel(comp) + "   "
                         + bmp.getWidth() + " x " + bmp.getHeight() + "   "
